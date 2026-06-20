@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuickDine — Restaurant Operations, Reimagined</title>
+<meta name="description" content="QuickDine brings F1 speed to restaurants: QR ordering, smart menu management, instant kitchen routing, analytics & frictionless payments." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#ff5a00;
+    --primary-2:#ff8a3d;
+    --primary-hover:#e64500;
+    --ink:#0b0f17;
+    --ink-2:#1f2433;
+    --muted:#5b6472;
+    --line:#ececec;
+    --bg:#fbf9f6;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 20px 50px -20px rgba(15,20,40,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(251,249,246,.75);border-bottom:1px solid rgba(0,0,0,.05)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:20px}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 8px 20px -8px rgba(255,90,0,.7)}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:100px;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--primary);transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(255,90,0,.6)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(0,0,0,.1)}
+  .btn-ghost:hover{background:#fff}
+  .btn-lg{padding:16px 28px;font-size:15px}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:80px 0 60px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-10% -10% auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(255,90,0,.18),transparent 60%);filter:blur(40px);z-index:0}
+  .hero::after{content:"";position:absolute;left:-200px;bottom:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,138,61,.12),transparent 60%);filter:blur(40px);z-index:0}
+  .hero-inner{position:relative;z-index:1;text-align:center;max-width:920px;margin:0 auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:100px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px;box-shadow:0 6px 14px -8px rgba(0,0,0,.1)}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 0 rgba(255,90,0,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,90,0,0)}100%{box-shadow:0 0 0 0 rgba(255,90,0,0)}}
+  h1.hero-title{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-bottom:24px}
+  h1.hero-title .accent{background:linear-gradient(135deg,var(--primary),#ff2e2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:680px;margin:0 auto 36px}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .btn-hero{background:var(--primary);color:#fff;padding:16px 30px;font-size:15px;box-shadow:0 14px 30px -10px rgba(255,90,0,.6)}
+  .btn-hero:hover{background:var(--primary-hover);transform:translateY(-2px)}
+  .trust{font-size:13px;color:var(--muted);max-width:560px;margin:0 auto}
+
+  /* hero visual mock */
+  .hero-mock{position:relative;margin:60px auto 0;max-width:900px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fff,#fff7f0);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px}
+  .mock-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+  .mock-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left}
+  .mock-card h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px;font-weight:600}
+  .order-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .order-row:last-child{border:none}
+  .order-row .price{font-weight:700}
+  .badge{display:inline-block;padding:3px 8px;font-size:11px;font-weight:600;border-radius:6px}
+  .b-new{background:#fff3eb;color:var(--primary)}
+  .b-ok{background:#e6f7ee;color:#0a8a47}
+  .kpi{display:flex;justify-content:space-between;align-items:baseline}
+  .kpi .num{font-size:32px;font-weight:800;letter-spacing:-.02em}
+  .kpi .delta{font-size:12px;color:#0a8a47;font-weight:600}
+  .bars{display:flex;gap:6px;align-items:flex-end;height:80px;margin-top:14px}
+  .bars span{flex:1;background:linear-gradient(180deg,var(--primary),var(--primary-2));border-radius:4px 4px 0 0;opacity:.8}
+  @media(max-width:720px){.mock-grid{grid-template-columns:1fr}}
+
+  /* SECTION BASE */
+  section{padding:100px 0;position:relative}
+  .section-eyebrow{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);font-weight:700;margin-bottom:14px}
+  .section-title{font-size:clamp(30px,4.5vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px;max-width:780px}
+  .section-sub{font-size:17px;color:var(--muted);max-width:680px;margin-bottom:56px}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* PROBLEM */
+  .problem{background:var(--ink);color:#fff;border-radius:32px;margin:0 24px}
+  .problem .container{padding:80px 24px}
+  .problem .section-title{color:#fff}
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .problem .section-eyebrow{color:var(--primary-2)}
+  .problem-list{display:flex;flex-direction:column;gap:18px}
+  .problem-list .p-item{padding:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;display:flex;gap:14px;align-items:flex-start}
+  .p-item .x{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,90,0,.15);color:var(--primary-2);flex-shrink:0;font-weight:700}
+  .p-item p{color:#c9cdd6;font-size:15px}
+  @media(max-width:820px){.problem-grid{grid-template-columns:1fr;gap:30px}.problem{margin:0 12px;border-radius:24px}}
+
+  /* FEATURES */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{padding:30px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .3s,box-shadow .3s,border-color .3s}
+  .feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#fff3eb,#ffe1cc);display:grid;place-items:center;margin-bottom:20px;font-size:22px}
+  .feature h3{font-size:18px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+  .feature p{color:var(--muted);font-size:14.5px}
+  @media(max-width:900px){.features-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.features-grid{grid-template-columns:1fr}}
+
+  /* HOW IT WORKS */
+  .how{background:linear-gradient(180deg,#fff,var(--bg))}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step .n{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:16px}
+  .step:nth-child(odd) .n{background:var(--primary)}
+  .step h4{font-size:15px;font-weight:700;margin-bottom:6px}
+  .step p{font-size:13.5px;color:var(--muted)}
+  @media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:500px){.steps{grid-template-columns:1fr}}
+
+  /* BENEFITS */
+  .benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .benefit{padding:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .benefit .big{font-size:40px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,var(--primary),#ff2e2e);-webkit-background-clip:text;color:transparent;margin-bottom:8px}
+  .benefit h4{font-size:16px;font-weight:700;margin-bottom:6px}
+  .benefit p{font-size:14px;color:var(--muted)}
+  @media(max-width:900px){.benefits-grid{grid-template-columns:1fr 1fr}}
+
+  /* ABOUT */
+  .about{background:linear-gradient(135deg,#fff7f0,#ffeede);border-radius:32px;margin:0 24px}
+  .about .container{padding:90px 24px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about p{font-size:16px;color:var(--ink-2);margin-bottom:16px}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .about-stat{background:#fff;border-radius:14px;padding:20px;border:1px solid rgba(0,0,0,.05)}
+  .about-stat .v{font-size:28px;font-weight:800;color:var(--primary)}
+  .about-stat .l{font-size:13px;color:var(--muted)}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}.about{margin:0 12px;border-radius:24px}}
+
+  /* CONTACT */
+  .contact-card{background:var(--ink);color:#fff;border-radius:24px;padding:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+  .contact-card::before{content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,90,0,.3),transparent 60%);filter:blur(30px)}
+  .contact-card>*{position:relative;z-index:1}
+  .contact-card h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+  .contact-card p{color:#c9cdd6;margin-bottom:24px}
+  .contact-info{display:flex;flex-direction:column;gap:16px}
+  .ci{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:14px}
+  .ci .lbl{font-size:12px;color:var(--primary-2);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .ci .val{font-size:16px;font-weight:600;color:#fff}
+  @media(max-width:820px){.contact-card{grid-template-columns:1fr;padding:40px 30px}}
+
+  /* FOOTER */
+  footer{padding:80px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+  .foot-brand p{color:var(--muted);font-size:14px;margin-top:16px;max-width:280px}
+  .foot-col h5{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);font-weight:700;margin-bottom:18px}
+  .foot-col a{display:block;font-size:14px;color:var(--muted);padding:6px 0;cursor:pointer}
+  .foot-col a:hover{color:var(--primary)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:12px}
+  @media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:span 2}}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;background:rgba(11,15,23,.6);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;animation:fade .2s}
+  .modal.open{display:flex}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal-card{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:36px;max-height:85vh;overflow-y:auto;position:relative;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+  .modal-card h4{font-size:15px;font-weight:700;margin:18px 0 6px}
+  .modal-card p,.modal-card li{font-size:14.5px;color:var(--ink-2);margin-bottom:8px}
+  .modal-card ul{padding-left:20px}
+  .modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:#f1f1f1;border:none;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .modal-close:hover{background:#e5e5e5}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:100px;font-weight:600;font-size:14px;z-index:200;transition:transform .4s cubic-bezier(.2,.9,.3,1.4);box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand"><span class="brand-mark">Q</span> QuickDine</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="scrollToId('contact')">Contact Sales</button>
+      <button class="btn btn-primary" onclick="scrollToId('contact')">Book a Demo</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow"><span class="pulse"></span> Now onboarding restaurants across India</div>
+    <h1 class="hero-title">Restaurant Operations,<br/><span class="accent serif">Reimagined.</span></h1>
+    <p class="hero-sub">Bring Formula&nbsp;1 speed to your restaurant with QR ordering, intelligent menu management, instant kitchen routing, analytics, and frictionless checkout experiences.</p>
+    <div class="hero-actions">
+      <button class="btn btn-hero" onclick="scrollToId('contact')">Book a Demo →</button>
+      <button class="btn btn-ghost btn-lg" onclick="scrollToId('contact')">Contact Sales</button>
+    </div>
+    <p class="trust">Built for restaurants that want to serve faster, operate smarter, and grow sustainably.</p>
+
+    <!-- mock dashboard -->
+    <div class="hero-mock">
+      <div class="mock-grid">
+        <div class="mock-card">
+          <h4>Live Orders · Table 7</h4>
+          <div class="order-row"><span>🍝 Truffle Pasta</span><span class="badge b-new">New</span><span class="price">₹420</span></div>
+          <div class="order-row"><span>🍕 Margherita</span><span class="badge b-ok">Kitchen</span><span class="price">₹360</span></div>
+          <div class="order-row"><span>🥤 Cold Brew</span><span class="badge b-ok">Served</span><span class="price">₹180</span></div>
+          <div class="order-row"><span>🍮 Tiramisu</span><span class="badge b-new">New</span><span class="price">₹240</span></div>
+        </div>
+        <div class="mock-card">
+          <h4>Today's Revenue</h4>
+          <div class="kpi"><span class="num">₹1,24,580</span><span class="delta">▲ 18.4%</span></div>
+          <div class="bars">
+            <span style="height:40%"></span><span style="height:65%"></span><span style="height:55%"></span>
+            <span style="height:80%"></span><span style="height:48%"></span><span style="height:90%"></span>
+            <span style="height:72%"></span><span style="height:100%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<div class="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <span class="section-eyebrow">The Problem</span>
+        <h2 class="section-title">Restaurants Deserve Better Infrastructure.</h2>
+        <p style="color:#c9cdd6;font-size:17px;max-width:480px">Traditional restaurant operations rely on fragmented systems, manual workflows, and slow service experiences. QuickDine unifies it all into one platform.</p>
+      </div>
+      <div class="problem-list">
+        <div class="p-item"><span class="x">✕</span><p>Disconnected POS, KOT printers, menu boards, and payment terminals.</p></div>
+        <div class="p-item"><span class="x">✕</span><p>Waiters running back and forth — orders lost in translation.</p></div>
+        <div class="p-item"><span class="x">✕</span><p>No real visibility into sales trends or kitchen performance.</p></div>
+        <div class="p-item"><span class="x">✕</span><p>Customers waiting on bills while the next batch waits for tables.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="center" style="text-align:center">
+      <span class="section-eyebrow">Features</span>
+      <h2 class="section-title center" style="margin-left:auto;margin-right:auto">Everything Your Restaurant Needs</h2>
+      <p class="section-sub center">One unified platform, six powerful capabilities. No hardware. No apps. Just seamless dining.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><div class="icon">📱</div><h3>QR Ordering</h3><p>Customers scan, browse, and place orders instantly from their table — no waiter required.</p></div>
+      <div class="feature"><div class="icon">🍽️</div><h3>Real-Time Menu Management</h3><p>Update pricing, availability, and menu items across your restaurant in a single tap.</p></div>
+      <div class="feature"><div class="icon">👨‍🍳</div><h3>Kitchen Routing</h3><p>Orders are automatically routed to the right kitchen station with zero manual intervention.</p></div>
+      <div class="feature"><div class="icon">🪑</div><h3>Table Management</h3><p>Track occupancy, order status, and service flow across every table in real time.</p></div>
+      <div class="feature"><div class="icon">📊</div><h3>Analytics & Insights</h3><p>Understand sales patterns, customer behavior, and operational performance instantly.</p></div>
+      <div class="feature"><div class="icon">💳</div><h3>Seamless Payments</h3><p>Fast and secure checkout experiences designed for the rhythm of modern dining.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="section-eyebrow">How It Works</span>
+      <h2 class="section-title center" style="margin-left:auto;margin-right:auto">From Scan to Serve in Seconds</h2>
+      <p class="section-sub center">Five frictionless steps that transform your dining experience.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Scan</h4><p>Customers scan a QR code at their table.</p></div>
+      <div class="step"><div class="n">2</div><h4>Browse & Order</h4><p>They explore your digital menu and place orders.</p></div>
+      <div class="step"><div class="n">3</div><h4>Route</h4><p>Orders are instantly routed to the kitchen.</p></div>
+      <div class="step"><div class="n">4</div><h4>Prepare</h4><p>Staff receive real-time updates and prepare quickly.</p></div>
+      <div class="step"><div class="n">5</div><h4>Pay & Enjoy</h4><p>Customers pay seamlessly and enjoy faster dining.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section>
+  <div class="container">
+    <div style="text-align:center">
+      <span class="section-eyebrow">Benefits</span>
+      <h2 class="section-title center" style="margin-left:auto;margin-right:auto">Built for Growth</h2>
+      <p class="section-sub center">Real outcomes restaurants see within weeks of switching to QuickDine.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit"><div class="big">3×</div><h4>Faster Service</h4><p>Reduce ordering delays and improve customer satisfaction.</p></div>
+      <div class="benefit"><div class="big">40%</div><h4>Higher Efficiency</h4><p>Automate repetitive workflows and reduce operational friction.</p></div>
+      <div class="benefit"><div class="big">100%</div><h4>Better Insights</h4><p>Access actionable data to make informed business decisions.</p></div>
+      <div class="benefit"><div class="big">★★★★★</div><h4>Delightful Experience</h4><p>Deliver a modern, convenient dining experience your guests remember.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-eyebrow">About QuickDine</span>
+        <h2 class="section-title">Software for the next generation of restaurants.</h2>
+        <p>QuickDine is a restaurant technology platform focused on transforming how restaurants operate and serve customers.</p>
+        <p>Our mission is to simplify restaurant operations through intelligent software that enables faster service, better customer experiences, and more efficient business management.</p>
+        <div class="about-stats">
+          <div class="about-stat"><div class="v">10k+</div><div class="l">Orders processed daily</div></div>
+          <div class="about-stat"><div class="v">99.9%</div><div class="l">Platform uptime</div></div>
+          <div class="about-stat"><div class="v">&lt;2s</div><div class="l">Avg. order routing time</div></div>
+          <div class="about-stat"><div class="v">24/7</div><div class="l">Restaurant support</div></div>
+        </div>
+      </div>
+      <div class="mock-card" style="padding:28px;background:#fff;border-radius:20px;box-shadow:var(--shadow)">
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:18px;font-weight:600">Why restaurants choose us</h4>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--primary);font-weight:700">✓</span><div><strong>Zero hardware</strong><p style="font-size:13.5px;color:var(--muted)">Works on any phone or tablet you already own.</p></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--primary);font-weight:700">✓</span><div><strong>5-minute setup</strong><p style="font-size:13.5px;color:var(--muted)">Print QR codes and start taking orders today.</p></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--primary);font-weight:700">✓</span><div><strong>Direct payments</strong><p style="font-size:13.5px;color:var(--muted)">Settlements straight to your account, no middlemen.</p></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--primary);font-weight:700">✓</span><div><strong>Human support</strong><p style="font-size:13.5px;color:var(--muted)">Real humans, real fast — whenever you need us.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <span class="section-eyebrow" style="color:var(--primary-2)">Get In Touch</span>
+        <h2>Modernize your restaurant operations today.</h2>
+        <p>Interested in a personalized walkthrough? Our team will reach out within 24 hours.</p>
+        <button class="btn btn-hero" onclick="openContactMail()">Email Us →</button>
+      </div>
+      <div class="contact-info">
+        <div class="ci"><div class="lbl">Email</div><a class="val" href="mailto:thequickdine@gmail.com">thequickdine@gmail.com</a></div>
+        <div class="ci"><div class="lbl">Phone</div><a class="val" href="tel:+918921917418">+91 89219 17418</a></div>
+        <div class="ci"><div class="lbl">Hours</div><div class="val">Mon–Sat · 9:00 AM – 9:00 PM IST</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="brand-mark">Q</span> QuickDine</div>
+        <p>The operating system for modern restaurants. Faster service, smarter operations, better experiences.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a onclick="scrollToId('features')">Features</a>
+        <a onclick="scrollToId('contact')">Pricing</a>
+        <a onclick="scrollToId('contact')">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a onclick="scrollToId('about')">About Us</a>
+        <a onclick="scrollToId('contact')">Careers</a>
+        <a onclick="scrollToId('contact')">Press</a>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <a onclick="openModal('privacy')">Privacy Policy</a>
+        <a onclick="openModal('terms')">Terms & Conditions</a>
+        <a onclick="openModal('refund')">Refund Policy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 QuickDine Systems · Powered by Direct Payments</div>
+      <div>thequickdine@gmail.com · +91 89219 17418</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Thanks! We'll reach out shortly.</div>
+
+<script>
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function openContactMail(){
+    window.location.href = 'mailto:thequickdine@gmail.com?subject=QuickDine%20Demo%20Request';
+    showToast();
+  }
+  function showToast(){
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3000);
+  }
+
+  const legal = {
+    privacy: {
+      title:'Privacy Policy',
+      body:`
+        <p>At QuickDine, we are committed to protecting your privacy. This summary explains what data we collect and how we use it.</p>
+        <h4>Information We Collect</h4>
+        <ul><li>Name, email address, and phone number</li><li>Usage data and analytics</li><li>Restaurant order and operational data</li></ul>
+        <h4>Data Protection</h4>
+        <p>We employ industry-standard encryption, access controls, and routine audits to safeguard your information.</p>
+        <h4>Third-Party Integrations</h4>
+        <p>We work with trusted payment gateways and analytics providers. They process data only as needed to deliver the service.</p>
+        <h4>Your Rights</h4>
+        <p>You may request access, correction, or deletion of your personal data at any time.</p>
+        <h4>Contact</h4>
+        <p>thequickdine@gmail.com · +91 89219 17418</p>`
+    },
+    terms: {
+      title:'Terms & Conditions',
+      body:`
+        <p>By using QuickDine, you agree to the following terms.</p>
+        <h4>Eligibility</h4><p>Service is available to registered businesses operating legally in their jurisdiction.</p>
+        <h4>User Responsibilities</h4><p>You agree to provide accurate information and use the platform lawfully.</p>
+        <h4>Subscription</h4><p>Plans are billed in advance on a recurring basis. You may cancel anytime; cancellations take effect at the end of the current billing period.</p>
+        <h4>Acceptable Use</h4><p>No abuse, reverse-engineering, or unauthorized access to the service.</p>
+        <h4>Intellectual Property</h4><p>All QuickDine trademarks, software, and content remain our property.</p>
+        <h4>Limitation of Liability</h4><p>QuickDine is provided "as is." Our liability is limited to fees paid in the previous 3 months.</p>
+        <h4>Termination</h4><p>Either party may terminate for material breach with reasonable notice.</p>`
+    },
+    refund: {
+      title:'Refund Policy',
+      body:`
+        <p>Subscription fees are billed in advance and are generally non-refundable once the billing period begins, unless otherwise required by applicable law.</p>
+        <h4>Eligible Cases</h4><p>Refunds may be granted at our discretion for service unavailability or duplicate charges.</p>
+        <h4>How to Request</h4><p>Email thequickdine@gmail.com with your order ID and reason. We respond within 5 business days.</p>
+        <h4>Contact</h4><p>thequickdine@gmail.com · +91 89219 17418</p>`
+    }
+  };
+
+  function openModal(key){
+    const m = legal[key];
+    document.getElementById('modalBody').innerHTML = `<h3>${m.title}</h3>${m.body}`;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click', e=>{
+    if(e.target.id === 'modal') closeModal();
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
